@@ -1,0 +1,360 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap");
+
+:root {
+  /* palette from your image */
+  --maroon: #3d0c14;
+  --umber: #552513;
+  --olive: #584a2b;
+  --moss: #4a7f41;
+  --leaf: #4cb050;
+
+  /* supporting tones */
+  --maroon-deep: #2a080e;
+  --cream: #efe8d6;
+  --cream-dim: #c9bfa6;
+  --danger: #d4553a;
+
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--cream);
+  background: var(--maroon);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--maroon);
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  text-align: left;
+  min-height: 100svh;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  color: var(--cream);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--leaf);
+  color: var(--maroon);
+}
+
+.btn-primary:hover {
+  background: #62c566;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #e0664b;
+}
+
+/* ---------- Lobby ---------- */
+
+.lobby {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.lobby-hero {
+  padding: clamp(32px, 6vw, 88px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.lobby-title {
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  max-width: 11ch;
+}
+
+.lobby-lead {
+  margin-top: 24px;
+  max-width: 38ch;
+  color: var(--cream-dim);
+  font-size: 1.1rem;
+}
+
+/* the five palette colours as a row of bars, like a level meter */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 180px;
+}
+
+.bars span {
+  flex: 1;
+  max-width: 64px;
+  border-radius: 6px 6px 0 0;
+}
+
+.bars span:nth-child(1) { height: 38%;  background: var(--umber); }
+.bars span:nth-child(2) { height: 62%;  background: var(--olive); }
+.bars span:nth-child(3) { height: 100%; background: var(--moss); }
+.bars span:nth-child(4) { height: 74%;  background: var(--leaf); }
+.bars span:nth-child(5) { height: 48%;  background: var(--moss); }
+
+.lobby-panel {
+  background: var(--umber);
+  padding: clamp(32px, 6vw, 88px);
+  display: flex;
+  align-items: center;
+}
+
+.lobby-form {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lobby-form h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.field input {
+  padding: 14px 16px;
+  background: var(--maroon);
+  color: var(--cream);
+  border: 2px solid var(--olive);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+.field input::placeholder {
+  color: #8d7f66;
+}
+
+.field input:hover {
+  border-color: var(--moss);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--leaf);
+}
+
+.lobby-form .btn {
+  margin-top: 6px;
+  align-self: flex-start;
+}
+
+/* ---------- Room ---------- */
+
+.room {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(16px, 3vw, 36px);
+}
+
+.room-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.room-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.room-title span {
+  color: var(--leaf);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--maroon-deep);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.status::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--olive);
+}
+
+.status.on::before {
+  background: var(--leaf);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  background: var(--maroon-deep);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid var(--umber);
+}
+
+.remote-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.stage-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+}
+
+.stage-empty p {
+  color: var(--cream-dim);
+  max-width: 34ch;
+}
+
+.self-view {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: clamp(130px, 22%, 260px);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--leaf);
+  background: #000;
+  z-index: 2;
+}
+
+.self-view video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.self-view small {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(42, 8, 14, 0.8);
+  font-size: 0.75rem;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  min-height: 52px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 800px) {
+  .lobby {
+    grid-template-columns: 1fr;
+  }
+
+  .lobby-hero {
+    gap: 32px;
+  }
+
+  .bars {
+    height: 110px;
+  }
+
+  .stage {
+    min-height: 300px;
+  }
+}
